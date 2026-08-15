@@ -72,7 +72,7 @@ class Solver(object):
 
     def build_model(self):
         """Create a generator and a discriminator."""
-        self.E = EncoderList(self.image_size, self.g_conv_dim, self.style_cnt, self.char_cnt)
+        self.E = ClassifierList(self.image_size, self.g_conv_dim, self.style_cnt, self.char_cnt)
         self.G = Generator(self.g_conv_dim, self.char_cnt, self.g_repeat_num)
         self.D = Discriminator(self.image_size, self.d_conv_dim, self.style_cnt, self.char_cnt, self.d_repeat_num)
 
